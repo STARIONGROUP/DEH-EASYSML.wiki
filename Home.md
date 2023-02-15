@@ -1,3 +1,1 @@
-More content coming soon...
-
-> What does the software do, when to use it 1 paragraph
+### Purpose
