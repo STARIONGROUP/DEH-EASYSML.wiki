@@ -1,3 +1,1 @@
-More content coming soon...
-
-> Remarks on testing and debugging
+If you are using Visual Studio, it is recommended to run Visual Studio as Administrator.
