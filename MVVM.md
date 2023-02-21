@@ -1,0 +1,4 @@
+# Introduction
+DEH-EASYSML is based on the MVVM pattern and using the [ReactiveUI](https://www.reactiveui.net/) framework. The [Autofac](https://autofac.org/) is used as Dependency Injection framework.
+
+The DEH-EASYSML MVVM is based on the view-model first approach. In this approach, the View-Model is unaware of the View and the View is not responsible for creating or binding a View-Model to its DataContext. A View is constructed by the [Navigation Service](https://github.com/RHEAGROUP/DEH-Common/blob/development/DEHPCommon/Services/NavigationService/NavigationService.cs#NavigationServices) and the DataContext is set to the View-Model.
