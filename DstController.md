@@ -1,0 +1,1 @@
+The DstController is the main class that handle all business logic of the application. It handles references to all required services to be able to make the mapping and the transfer possible between the 10-25 data source and Enterprise Architect.
