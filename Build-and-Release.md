@@ -33,6 +33,7 @@ If the build is done from scratch, comment out, inside the DEHEASysML.csproj, fo
   </Target>
 ```
 
-Then build, un-comment lines and build again (do not use rebuild/clean functionalities)
+Then build, un-comment lines and build again (do not use rebuild/clean functionalities).
+Note that those lines can be commented while developping.
 
 When releasing, please deploy the new version of the plugin by creating a new version of the MSI Installer
