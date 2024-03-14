@@ -10,6 +10,7 @@ The following tools are used by the RHEA development team:
 
 Prerequisite for development:
 * Enterprise Architect software installed
+* RegAsm installed
 
 ## Build
 
@@ -17,5 +18,21 @@ The DEH-EASYSML solution contains two *build* configurations:
 
   - debug: used while developing new features
   - release: used to create a build for release
+
+If the build is done from scratch, comment out, inside the DEHEASysML.csproj, following lines
+
+```
+<RegisterForComInterop>true</RegisterForComInterop>
+...
+  <Target Name="AfterBuild">
+      <Exec Command="C:\Windows\Microsoft.NET\Framework\v4.0.30319\RegAsm.exe DEHEASysML.dll /codebase" ConsoleToMSBuild="true" WorkingDirectory="$(OutputPath)" />
+  </Target>
+  <Target Name="BeforeBuild">
+      <Exec Command="C:\Windows\Microsoft.NET\Framework\v4.0.30319\RegAsm.exe ReactiveUI.dll /tlb" ConsoleToMSBuild="true" WorkingDirectory="$(OutputPath)" />
+      <Exec Command="C:\Windows\Microsoft.NET\Framework\v4.0.30319\RegAsm.exe CDP4Dal.dll /tlb" ConsoleToMSBuild="true" WorkingDirectory="$(OutputPath)" />
+  </Target>
+```
+
+Then build, un-comment lines and build again (do not use rebuild/clean functionalities)
 
 When releasing, please deploy the new version of the plugin by creating a new version of the MSI Installer
