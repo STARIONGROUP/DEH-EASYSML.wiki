@@ -1,6 +1,7 @@
 ## Development Environment
 
 The DEH-EASYSML is developed using Visual Studio 2019 or later.
+Visual Studio has to be launch as Admin.
 
 The following tools are used by the RHEA development team:
 
@@ -19,21 +20,19 @@ The DEH-EASYSML solution contains two *build* configurations:
   - debug: used while developing new features
   - release: used to create a build for release
 
-If the build is done from scratch, comment out, inside the DEHEASysML.csproj, following lines
+If the build is done from scratch, comment out, inside the DEHEASysML.csproj, following line
 
 ```
 <RegisterForComInterop>true</RegisterForComInterop>
-...
-  <Target Name="AfterBuild">
-      <Exec Command="C:\Windows\Microsoft.NET\Framework\v4.0.30319\RegAsm.exe DEHEASysML.dll /codebase" ConsoleToMSBuild="true" WorkingDirectory="$(OutputPath)" />
-  </Target>
-  <Target Name="BeforeBuild">
-      <Exec Command="C:\Windows\Microsoft.NET\Framework\v4.0.30319\RegAsm.exe ReactiveUI.dll /tlb" ConsoleToMSBuild="true" WorkingDirectory="$(OutputPath)" />
-      <Exec Command="C:\Windows\Microsoft.NET\Framework\v4.0.30319\RegAsm.exe CDP4Dal.dll /tlb" ConsoleToMSBuild="true" WorkingDirectory="$(OutputPath)" />
-  </Target>
+```
+ After building, launch a Command Line terminal as Admin at the build location and run following commands:
+ 
+```
+C:\Windows\Microsoft.NET\Framework\v4.0.30319\RegAsm.exe ReactiveUI.dll /tlb
+C:\Windows\Microsoft.NET\Framework\v4.0.30319\RegAsm.exe CDP4Dal.dll /tlb
+C:\Windows\Microsoft.NET\Framework\v4.0.30319\RegAsm.exe DEHEASysML.dll /codebase
 ```
 
-Then build, un-comment lines and build again (do not use rebuild/clean functionalities).
-Note that those lines can be commented while developping.
+Then build, un-comment the _RegisterForComInterop_ line.
 
 When releasing, please deploy the new version of the plugin by creating a new version of the MSI Installer
